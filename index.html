@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emmanuel Zee — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  
+  <nav>
+    <div class="logo">Isiaq <span>Ibrahim</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+
+  
+  <section class="hero" id="home">
+
+    <span class="badge">👋 OPEN TO WORK</span>
+
+    <h1>Building things for the web, one line at a time.</h1>
+
+    <p>
+      Hi! I'm a beginner web developer learning HTML, CSS & JavaScript.
+      This is my first personal website - welcome!
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#projects" class="btn btn-primary">See my projects</a>
+      <a href="#contact" class="btn btn-outline">Get in touch</a>
+    </div>
+
+  </section>
+
+
+  
+  <section class="about" id="about">
+
+    <p class="section-label">ABOUT ME</p>
+    <h2>A little about myself</h2>
+
+    <div class="about-inner">
+
+      <div class="about-text">
+        <p>
+          I'm currently learning web development and enjoying every
+          step of the journey. I love turning ideas into real things
+          people can see and click.
+        </p>
+        <p>
+          When I'm not coding I enjoy reading, running, and
+          exploring my city.
+        </p>
+      </div>
+
+      <div class="about-skills">
+        <p class="skills-title">Technologies I'm learning:</p>
+        <div class="tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Git &amp; GitHub</span>
+          <span class="tag">VS Code</span>
+          <span class="tag">Responsive Design</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  
+  <section class="projects" id="projects">
+
+    <p class="section-label">WORK</p>
+    <h2>My Projects</h2>
+
+    <div class="project-cards">
+
+      <div class="project-card">
+        <div class="card-thumb card-thumb--green">🌿</div>
+        <div class="card-body">
+          <h3>Caiculator Web App</h3>
+          <p>A simple functional calculator built with only HTML, CSS &amp; JavaScript. Practiced DOM manipulation and JavaScript logic.</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="card-thumb card-thumb--blue">⛅</div>
+        <div class="card-body">
+          <h3>Weather App</h3>
+          <p>Created a simple weather UI using HTML, CSS &amp; JavaScript. Improved frontend structure and user interaction</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="card-thumb card-thumb--yellow">📝</div>
+        <div class="card-body">
+          <h3>Joke Generator App</h3>
+          <p>Built a fun interactive Joke Generator using HTML, CSS, &amp; JavaScript.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  
+  <section class="contact" id="contact">
+
+    <p class="section-label">SAY HELLO</p>
+    <h2>Get in Touch</h2>
+
+    <div class="contact-form">
+
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Emmanuel Ezee" />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Hybriq@example.com" />
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Your message..."></textarea>
+      </div>
+
+      <div class="form-message" id="formMessage"></div>
+
+      <button class="btn btn-primary" onclick="handleSubmit()">Send Message</button>
+
+    </div>
+  </section>
+
+
+
+  <footer>
+    <p>&copy; 2026 Isiaq Ibrahim. Built with HTML, CSS &amp; JavaScript.</p>
+  </footer>
+
+
+  <script>
+    function handleSubmit() {
+      const name    = document.getElementById("name").value.trim();
+      const email   = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const msgBox  = document.getElementById("formMessage");
+
+      if (!name || !email || !message) {
+        msgBox.className = "form-message error";
+        msgBox.textContent = "⚠️ Please fill in all fields.";
+        return;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        msgBox.className = "form-message error";
+        msgBox.textContent = "⚠️ Please enter a valid email address.";
+        return;
+      }
+
+      msgBox.className = "form-message success";
+      msgBox.textContent = "✅ Thanks " + name + "! I'll get back to you soon.";
+
+      document.getElementById("name").value    = "";
+      document.getElementById("email").value   = "";
+      document.getElementById("message").value = "";
+
+      setTimeout(() => { msgBox.className = "form-message"; }, 5000);
+    }
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute("href"));
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  </script>
+
+</body>
+</html>
